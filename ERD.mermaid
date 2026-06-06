@@ -1,0 +1,38 @@
+---
+title: HabitFlow - Entity Relationship Diagram
+---
+erDiagram
+    AspNetUsers {
+        string Id PK
+        string FullName
+        string Email
+        string UserName
+        datetime CreatedAt
+        string PasswordHash
+    }
+
+    AspNetRoles {
+        string Id PK
+        string Name
+        string NormalizedName
+    }
+
+    AspNetUserRoles {
+        string UserId FK
+        string RoleId FK
+    }
+
+    Habits {
+        int Id PK
+        string Title
+        string Description
+        int TargetDays
+        datetime CreatedAt
+        int Status
+        string UserId FK
+    }
+
+   
+    AspNetUsers ||--o{ Habits : "User owns many Habits
+    AspNetUsers ||--o{ AspNetUserRoles : "User has Roles"
+    AspNetRoles ||--o{ AspNetUserRoles : "Role assigned to Users"
